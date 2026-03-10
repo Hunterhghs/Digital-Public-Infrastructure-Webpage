@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Public Infrastructure — A Global Imperative</title>
+    <meta name="description" content="An in-depth look at Digital Public Infrastructure: the foundational technology layers reshaping governance, finance, and identity worldwide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --red: #E3120B;
+            --red-dark: #B80D08;
+            --ink: #1A1A1A;
+            --ink-light: #3D3D3D;
+            --grey-700: #4A4A4A;
+            --grey-500: #6B6B6B;
+            --grey-300: #A0A0A0;
+            --grey-100: #E8E8E8;
+            --grey-50: #F4F3F1;
+            --cream: #FAF9F7;
+            --white: #FFFFFF;
+            --blue-accent: #1A5276;
+            --blue-light: #2E86C1;
+            --green-accent: #1E8449;
+            --gold-accent: #B7950B;
+            --serif: 'Source Serif 4', 'Georgia', serif;
+            --display: 'Playfair Display', 'Georgia', serif;
+            --sans: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+            --max-width: 1200px;
+            --reading-width: 720px;
+        }
+
+        html { font-size: 16px; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--serif);
+            color: var(--ink);
+            background: var(--cream);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== ECONOMIST-STYLE RED BAR ===== */
+        .top-bar {
+            background: var(--red);
+            height: 4px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            position: fixed;
+            top: 4px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-100);
+            z-index: 999;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-brand span { color: var(--red); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--grey-500);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--red); }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: calc(4px + 60px);
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-100);
+        }
+
+        .hero-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem 3.5rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content .kicker {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--display);
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-subtitle {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--grey-700);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-meta {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--grey-300);
+            border-top: 1px solid var(--grey-100);
+            padding-top: 1rem;
+        }
+
+        /* Hero data card */
+        .hero-card {
+            background: var(--grey-50);
+            border: 1px solid var(--grey-100);
+            padding: 2rem;
+        }
+
+        .hero-card h3 {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--grey-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--grey-100);
+        }
+
+        .stat-row:last-child { border-bottom: none; }
+
+        .stat-label {
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            color: var(--grey-700);
+        }
+
+        .stat-value {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .stat-value.red { color: var(--red); }
+
+        .stat-subtext {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            color: var(--grey-300);
+            margin-top: 0.2rem;
+            text-align: right;
+        }
+
+        /* ===== SECTION STRUCTURE ===== */
+        .section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            max-width: var(--reading-width);
+            margin-bottom: 3rem;
+        }
+
+        .section-kicker {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--red);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: var(--display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+
+        .section-intro {
+            font-size: 1.1rem;
+            color: var(--grey-700);
+            line-height: 1.7;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--grey-100);
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* ===== ARTICLE BODY TEXT ===== */
+        .body-text {
+            max-width: var(--reading-width);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--ink-light);
+        }
+
+        .body-text p { margin-bottom: 1.3rem; }
+
+        .body-text strong { color: var(--ink); font-weight: 600; }
+
+        .drop-cap::first-letter {
+            font-family: var(--display);
+            float: left;
+            font-size: 4.2rem;
+            line-height: 0.8;
+            padding-right: 0.12em;
+            margin-top: 0.08em;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* ===== PULL QUOTE ===== */
+        .pull-quote {
+            max-width: var(--reading-width);
+            border-left: 3px solid var(--red);
+            padding: 1.2rem 0 1.2rem 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .pull-quote p {
+            font-family: var(--display);
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .pull-quote cite {
+            display: block;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-style: normal;
+            color: var(--grey-500);
+            margin-top: 0.8rem;
+        }
+
+        /* ===== THREE PILLARS ===== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .pillar {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--grey-100);
+            position: relative;
+        }
+
+        .pillar:last-child { border-right: none; }
+
+        .pillar-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.5rem;
+        }
+
+        .pillar-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pillar h3 {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.25;
+        }
+
+        .pillar p {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            color: var(--grey-700);
+            line-height: 1.7;
+        }
+
+        .pillar-tag {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--red);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ===== CASE STUDIES ===== */
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .case-card {
+            background: var(--white);
+            border: 1px solid var(--grey-100);
+            padding: 2rem;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .case-card:hover {
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+        }
+
+        .case-flag {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            background: var(--red);
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-card h3 {
+            font-family: var(--display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .case-card p {
+            font-size: 0.92rem;
+            color: var(--grey-700);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .case-stat {
+            border-top: 1px solid var(--grey-100);
+            padding-top: 1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .case-stat-num {
+            font-family: var(--display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .case-stat-label {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--grey-500);
+        }
+
+        /* ===== CHART / DATA VISUALIZATION ===== */
+        .chart-section {
+            background: var(--white);
+            border-top: 1px solid var(--grey-100);
+            border-bottom: 1px solid var(--grey-100);
+        }
+
+        .chart-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .chart-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-title {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .chart-subtitle {
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            color: var(--grey-500);
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 160px 1fr 80px;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            color: var(--ink);
+            text-align: right;
+            font-weight: 400;
+        }
+
+        .bar-track {
+            background: var(--grey-50);
+            height: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--red);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .bar-fill.alt { background: var(--blue-accent); }
+        .bar-fill.alt2 { background: var(--ink); }
+
+        .bar-value {
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .chart-source {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            color: var(--grey-300);
+            margin-top: 1.5rem;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            max-width: var(--reading-width);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--grey-100);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            background: var(--red);
+            border-radius: 50%;
+            transform: translateX(-4px);
+        }
+
+        .timeline-year {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item h4 {
+            font-family: var(--display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.92rem;
+            color: var(--grey-700);
+            line-height: 1.65;
+        }
+
+        /* ===== PRINCIPLES GRID ===== */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            border: 1px solid var(--grey-100);
+        }
+
+        .principle {
+            padding: 2rem 2.2rem;
+            border-bottom: 1px solid var(--grey-100);
+            border-right: 1px solid var(--grey-100);
+        }
+
+        .principle:nth-child(2n) { border-right: none; }
+        .principle:nth-last-child(-n+2) { border-bottom: none; }
+
+        .principle-num {
+            font-family: var(--display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--grey-100);
+            margin-bottom: 0.6rem;
+        }
+
+        .principle h4 {
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .principle p {
+            font-size: 0.9rem;
+            color: var(--grey-700);
+            line-height: 1.65;
+        }
+
+        /* ===== CHALLENGES ===== */
+        .challenges-list {
+            max-width: var(--reading-width);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .challenge {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 1.2rem;
+            align-items: start;
+        }
+
+        .challenge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--red);
+            color: var(--white);
+            font-family: var(--display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .challenge h4 {
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .challenge p {
+            font-size: 0.92rem;
+            color: var(--grey-700);
+            line-height: 1.65;
+        }
+
+        /* ===== OUTLOOK / CTA ===== */
+        .outlook {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .outlook-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .outlook h2 {
+            font-family: var(--display);
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .outlook p {
+            font-size: 1.05rem;
+            color: var(--grey-300);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .outlook-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .outlook-stat {
+            border-left: 3px solid var(--red);
+            padding-left: 1.2rem;
+        }
+
+        .outlook-stat-num {
+            font-family: var(--display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .outlook-stat-label {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--grey-300);
+            line-height: 1.4;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--ink);
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--grey-500);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--grey-500);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .hero h1 { font-size: 2.6rem; }
+            .outlook-inner { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 1rem 2rem 1.5rem;
+                border-bottom: 1px solid var(--grey-100);
+                gap: 1rem;
+            }
+            .nav-toggle { display: block; }
+
+            .hero h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.08rem; }
+            .section { padding: 3rem 1.5rem; }
+            .section-title { font-size: 1.7rem; }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .pillar {
+                border-right: none;
+                border-bottom: 1px solid var(--grey-100);
+                padding: 2rem 0;
+            }
+            .pillar:last-child { border-bottom: none; }
+
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-row {
+                grid-template-columns: 100px 1fr 60px;
+                gap: 0.5rem;
+            }
+            .bar-label { font-size: 0.78rem; }
+
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+            .principle { border-right: none; }
+            .principle:last-child { border-bottom: none; }
+
+            .outlook h2 { font-size: 1.8rem; }
+            .outlook-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+
+            .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.7rem; }
+            .hero-inner { padding: 2.5rem 1.2rem 2rem; }
+            .bar-row { grid-template-columns: 80px 1fr 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Red top bar -->
+<div class="top-bar"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-brand">Digital Public<span>.</span> Infrastructure</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#pillars">Pillars</a></li>
+            <li><a href="#adoption">Adoption</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#principles">Principles</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#outlook">Outlook</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="kicker">Special Briefing</div>
+            <h1>The Rails Beneath the Digital Economy</h1>
+            <p class="hero-subtitle">Digital Public Infrastructure is the foundational technology layer&mdash;identity, payments, data exchange&mdash;that underpins modern governance and inclusive economic growth. More than 120 countries are now building or deploying DPI systems, reshaping how billions access services.</p>
+            <div class="hero-meta">Updated March 2026 &middot; Estimated reading time: 12 minutes</div>
+        </div>
+        <div class="hero-card">
+            <h3>Key Figures</h3>
+            <div class="stat-row">
+                <div>
+                    <div class="stat-value red">1.4B</div>
+                    <div class="stat-subtext">Unique users</div>
+                </div>
+                <div class="stat-label">Aadhaar digital ID registrations (India)</div>
+            </div>
+            <div class="stat-row">
+                <div>
+                    <div class="stat-value">$47B</div>
+                    <div class="stat-subtext">Monthly volume</div>
+                </div>
+                <div class="stat-label">UPI real-time payment transactions</div>
+            </div>
+            <div class="stat-row">
+                <div>
+                    <div class="stat-value">120+</div>
+                    <div class="stat-subtext">Countries</div>
+                </div>
+                <div class="stat-label">Actively building DPI systems</div>
+            </div>
+            <div class="stat-row">
+                <div>
+                    <div class="stat-value red">$20B</div>
+                    <div class="stat-subtext">Estimated annually</div>
+                </div>
+                <div class="stat-label">Savings from India's direct benefit transfers</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Overview -->
+<section class="section" id="overview">
+    <div class="section-header fade-in">
+        <div class="section-kicker">Definition</div>
+        <h2 class="section-title">What Is Digital Public Infrastructure?</h2>
+    </div>
+    <div class="body-text fade-in">
+        <p class="drop-cap">Digital Public Infrastructure refers to shared digital systems&mdash;typically built on open standards and governed as public goods&mdash;that enable identification, payments, and data exchange at population scale. Just as roads, electricity grids, and legal systems form the backbone of a physical economy, DPI provides the invisible rails on which digital economies run.</p>
+        <p>The concept gained global recognition through India's pioneering "India Stack," which demonstrated that emerging economies could leapfrog legacy systems by building interoperable digital layers from the ground up. Since then, the G20, the United Nations, and the World Bank have elevated DPI as a development priority, recognizing its capacity to accelerate financial inclusion, streamline public service delivery, and catalyse private-sector innovation.</p>
+        <p>Unlike traditional government IT procurement&mdash;often monolithic, proprietary, and slow to evolve&mdash;DPI follows a <strong>platform approach</strong>. Governments build thin, interoperable layers (identity verification, payment switching, consent-based data sharing) and allow markets to build applications on top. The result is an ecosystem where competition thrives, costs fall, and citizens retain choice.</p>
+    </div>
+    <div class="pull-quote fade-in">
+        <p>DPI is to the digital economy what roads and bridges are to the physical one&mdash;invisible when it works, indispensable when it doesn't.</p>
+        <cite>Co-WIN Architect, Government of India (2023)</cite>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- Three Pillars -->
+<section class="section" id="pillars">
+    <div class="section-header fade-in">
+        <div class="section-kicker">Architecture</div>
+        <h2 class="section-title">The Three Foundational Layers</h2>
+        <p class="section-intro">Most DPI implementations converge around three interoperable pillars. Each layer is designed to be modular: countries can adopt one, two, or all three, adapting protocols to local legal and institutional contexts.</p>
+    </div>
+    <div class="pillars-grid fade-in">
+        <div class="pillar">
+            <span class="pillar-tag">Layer 01</span>
+            <div class="pillar-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="44" height="44" rx="22" stroke="#E3120B" stroke-width="2"/>
+                    <circle cx="24" cy="18" r="7" stroke="#1A1A1A" stroke-width="2"/>
+                    <path d="M12 38c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#1A1A1A" stroke-width="2"/>
+                </svg>
+            </div>
+            <h3>Digital Identity</h3>
+            <p>A universally accessible, verifiable means for individuals to prove who they are. Foundational identity systems like India's Aadhaar, Estonia's e-Residency, and the EU's eIDAS framework provide the trust layer upon which all other digital services depend. Modern implementations emphasise decentralised or self-sovereign models, giving citizens control over their credentials.</p>
+        </div>
+        <div class="pillar">
+            <span class="pillar-tag">Layer 02</span>
+            <div class="pillar-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="44" height="44" rx="22" stroke="#E3120B" stroke-width="2"/>
+                    <path d="M14 24h20M24 14v20" stroke="#1A1A1A" stroke-width="2"/>
+                    <circle cx="24" cy="24" r="5" stroke="#1A1A1A" stroke-width="2"/>
+                    <path d="M16 16l4 4M28 28l4 4M16 32l4-4M28 20l4-4" stroke="#1A1A1A" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h3>Real-Time Payments</h3>
+            <p>Interoperable, instant payment networks that enable any-to-any transfers between banks, wallets, and service providers. India's UPI, Brazil's Pix, and Thailand's PromptPay show how real-time payment rails can dramatically lower transaction costs, bring informal economies into the financial system, and reduce dependence on cash or oligopolistic card networks.</p>
+        </div>
+        <div class="pillar">
+            <span class="pillar-tag">Layer 03</span>
+            <div class="pillar-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="44" height="44" rx="22" stroke="#E3120B" stroke-width="2"/>
+                    <rect x="14" y="14" width="8" height="8" rx="1" stroke="#1A1A1A" stroke-width="2"/>
+                    <rect x="26" y="14" width="8" height="8" rx="1" stroke="#1A1A1A" stroke-width="2"/>
+                    <rect x="14" y="26" width="8" height="8" rx="1" stroke="#1A1A1A" stroke-width="2"/>
+                    <rect x="26" y="26" width="8" height="8" rx="1" stroke="#1A1A1A" stroke-width="2"/>
+                    <line x1="22" y1="18" x2="26" y2="18" stroke="#E3120B" stroke-width="1.5"/>
+                    <line x1="18" y1="22" x2="18" y2="26" stroke="#E3120B" stroke-width="1.5"/>
+                    <line x1="30" y1="22" x2="30" y2="26" stroke="#E3120B" stroke-width="1.5"/>
+                    <line x1="22" y1="30" x2="26" y2="30" stroke="#E3120B" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h3>Data Exchange</h3>
+            <p>Consent-based frameworks that allow secure sharing of verified personal data&mdash;financial records, health histories, educational credentials&mdash;between institutions with individual authorisation. India's DEPA and the Account Aggregator ecosystem, along with Europe's GAIA-X and open-banking mandates, represent evolving models for giving citizens agency over their data while unlocking new markets for data-driven services.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- Adoption Data -->
+<div class="chart-section" id="adoption">
+    <div class="chart-container">
+        <div class="chart-header fade-in">
+            <div class="section-kicker">Data</div>
+            <h2 class="chart-title">Global DPI Adoption by Category</h2>
+            <p class="chart-subtitle">Number of countries with operational systems, by infrastructure type (2025 estimates)</p>
+        </div>
+        <div class="bar-chart fade-in" id="barChart">
+            <div class="bar-row">
+                <div class="bar-label">Foundational Digital ID</div>
+                <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+                <div class="bar-value">161</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Fast Payment Systems</div>
+                <div class="bar-track"><div class="bar-fill alt" data-width="55"></div></div>
+                <div class="bar-value">101</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Open Banking / APIs</div>
+                <div class="bar-track"><div class="bar-fill alt2" data-width="40"></div></div>
+                <div class="bar-value">75</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Digital Health Records</div>
+                <div class="bar-track"><div class="bar-fill" data-width="37"></div></div>
+                <div class="bar-value">70</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Consent-Based Data Sharing</div>
+                <div class="bar-track"><div class="bar-fill alt" data-width="22"></div></div>
+                <div class="bar-value">42</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Verifiable Credentials</div>
+                <div class="bar-track"><div class="bar-fill alt2" data-width="16"></div></div>
+                <div class="bar-value">30</div>
+            </div>
+        </div>
+        <p class="chart-source">Sources: World Bank ID4D, BIS Payment Statistics, UNDP Digital Strategy Report, various national government publications. Figures are approximate.</p>
+    </div>
+</div>
+
+<!-- Case Studies -->
+<section class="section" id="case-studies">
+    <div class="section-header fade-in">
+        <div class="section-kicker">In Practice</div>
+        <h2 class="section-title">Case Studies</h2>
+        <p class="section-intro">DPI is not a single template but an approach adapted to vastly different economic, legal, and institutional contexts. Three examples illustrate the range.</p>
+    </div>
+    <div class="case-studies-grid fade-in">
+        <div class="case-card">
+            <div class="case-flag">India</div>
+            <h3>India Stack: From Identity to Ecosystem</h3>
+            <p>Beginning with Aadhaar in 2009, India built layered infrastructure&mdash;eKYC, UPI, DigiLocker, DEPA&mdash;that now processes over 14 billion digital payment transactions monthly. During COVID-19, the stack enabled direct benefit transfers to 300 million+ citizens within weeks, bypassing bureaucratic intermediaries and drastically reducing leakage.</p>
+            <div class="case-stat">
+                <span class="case-stat-num">~$20B</span>
+                <span class="case-stat-label">annual savings from reduced subsidy leakage</span>
+            </div>
+        </div>
+        <div class="case-card">
+            <div class="case-flag">Brazil</div>
+            <h3>Pix: Instant Payments at Scale</h3>
+            <p>Launched by the Banco Central do Brasil in November 2020, Pix became the country's dominant payment method in under two years. Free for individuals, interoperable across all banks and fintechs, and operational 24/7, Pix brought tens of millions of previously unbanked Brazilians into the formal financial system while sharply reducing merchant fees.</p>
+            <div class="case-stat">
+                <span class="case-stat-num">160M+</span>
+                <span class="case-stat-label">registered users in three years</span>
+            </div>
+        </div>
+        <div class="case-card">
+            <div class="case-flag">Estonia</div>
+            <h3>X-Road: Interoperability as Doctrine</h3>
+            <p>Estonia's X-Road, operational since 2001, is one of the earliest and most mature DPI platforms. It provides a decentralised data exchange layer connecting every government agency and an increasing number of private firms. Citizens can access 99% of public services online. The platform's architecture has been exported to Finland, Japan, and several African nations.</p>
+            <div class="case-stat">
+                <span class="case-stat-num">99%</span>
+                <span class="case-stat-label">of public services available online</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- Timeline -->
+<section class="section">
+    <div class="section-header fade-in">
+        <div class="section-kicker">History</div>
+        <h2 class="section-title">A Brief Chronology of DPI</h2>
+    </div>
+    <div class="timeline fade-in">
+        <div class="timeline-item">
+            <div class="timeline-year">2001</div>
+            <h4>Estonia launches X-Road</h4>
+            <p>The first operational national data exchange layer, connecting government databases into a single interoperable mesh. It would become the blueprint for Europe's digital government ambitions.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2009</div>
+            <h4>India establishes the UIDAI</h4>
+            <p>The Unique Identification Authority of India begins the Aadhaar programme, aiming to give every resident a verifiable digital identity. Enrolment would surpass one billion within a decade.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2016</div>
+            <h4>India's UPI goes live</h4>
+            <p>The Unified Payments Interface launches, enabling instant, interoperable bank-to-bank transfers via mobile phones. Within five years, UPI would process more real-time transactions than all other national systems combined.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2020</div>
+            <h4>Brazil launches Pix &middot; COVID-19 accelerates DPI adoption</h4>
+            <p>Pix rolls out nationwide. Simultaneously, the pandemic creates urgent demand for digital welfare disbursement, health passports, and contactless identity verification, bringing DPI into the mainstream policy conversation globally.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2023</div>
+            <h4>India's G20 presidency elevates DPI</h4>
+            <p>Under India's presidency, the G20 adopts a framework for DPI as a tool for inclusive development. The UN and World Bank commit to supporting 50 countries in DPI implementation by 2028.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2025&ndash;26</div>
+            <h4>Modular DPI toolkits spread globally</h4>
+            <p>Open-source DPI building blocks&mdash;MOSIP for identity, Mojaloop for payments, OpenCRVS for civil registration&mdash;enable lower-income countries to deploy production-grade systems without building from scratch. Cross-border interoperability pilots emerge in Southeast Asia and East Africa.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- Design Principles -->
+<section class="section" id="principles">
+    <div class="section-header fade-in">
+        <div class="section-kicker">Governance</div>
+        <h2 class="section-title">Design Principles for Responsible DPI</h2>
+        <p class="section-intro">Effective DPI is not merely a technology deployment. It requires institutional design guided by principles that safeguard rights while enabling innovation.</p>
+    </div>
+    <div class="principles-grid fade-in">
+        <div class="principle">
+            <div class="principle-num">01</div>
+            <h4>Open Standards &amp; Interoperability</h4>
+            <p>DPI must be built on open protocols and APIs to prevent vendor lock-in, encourage multi-stakeholder participation, and ensure the infrastructure outlasts any single administration or technology cycle.</p>
+        </div>
+        <div class="principle">
+            <div class="principle-num">02</div>
+            <h4>Privacy by Design</h4>
+            <p>Data minimisation, purpose limitation, and consent-based sharing must be embedded architecturally&mdash;not bolted on. Systems should verify attributes (e.g., "is over 18") without revealing underlying data wherever possible.</p>
+        </div>
+        <div class="principle">
+            <div class="principle-num">03</div>
+            <h4>Inclusion &amp; Accessibility</h4>
+            <p>DPI must account for the last mile: low connectivity, limited digital literacy, persons with disabilities, and populations without formal documentation. Offline-capable systems and multilingual interfaces are necessities, not luxuries.</p>
+        </div>
+        <div class="principle">
+            <div class="principle-num">04</div>
+            <h4>Federated &amp; Accountable Governance</h4>
+            <p>No single entity should control the entire stack. Multi-stakeholder governance bodies, independent oversight, and clear legal frameworks prevent both state overreach and corporate capture of essential infrastructure.</p>
+        </div>
+        <div class="principle">
+            <div class="principle-num">05</div>
+            <h4>Security &amp; Resilience</h4>
+            <p>As population-scale systems, DPI platforms become high-value targets. Defence-in-depth, zero-trust architectures, and regularly tested incident-response plans are essential to maintain public trust.</p>
+        </div>
+        <div class="principle">
+            <div class="principle-num">06</div>
+            <h4>Market-Enabling, Not Market-Replacing</h4>
+            <p>DPI should create the conditions for private innovation rather than competing with it. Governments build the rails; markets build the trains. The result is a thicker, more competitive ecosystem of services for citizens.</p>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- Challenges -->
+<section class="section" id="challenges">
+    <div class="section-header fade-in">
+        <div class="section-kicker">Critical Risks</div>
+        <h2 class="section-title">Challenges &amp; Open Questions</h2>
+        <p class="section-intro">DPI is not without risk. Concentration of digital infrastructure creates new vectors for exclusion, surveillance, and systemic failure if not governed carefully.</p>
+    </div>
+    <div class="challenges-list fade-in">
+        <div class="challenge">
+            <div class="challenge-icon">S</div>
+            <div>
+                <h4>Surveillance &amp; Civil Liberties</h4>
+                <p>A unified identity layer can be a tool for inclusion or a tool for control. Without robust legal safeguards, judicial oversight, and strong data-protection enforcement, DPI systems risk enabling mass surveillance, profiling, or political targeting&mdash;particularly in states with weaker democratic institutions.</p>
+            </div>
+        </div>
+        <div class="challenge">
+            <div class="challenge-icon">E</div>
+            <div>
+                <h4>Exclusion &amp; the Digital Divide</h4>
+                <p>Mandatory digital identity or cashless payment systems can exclude populations without smartphones, internet access, or digital literacy. Biometric failures disproportionately affect manual labourers, the elderly, and certain ethnic groups. DPI must be designed alongside analogue fallbacks.</p>
+            </div>
+        </div>
+        <div class="challenge">
+            <div class="challenge-icon">C</div>
+            <div>
+                <h4>Cybersecurity &amp; Systemic Risk</h4>
+                <p>Centralising national identity, payment, and health data creates high-value targets. A breach or outage in a DPI system can cascade across an entire economy. Nation-states must invest in security architecture commensurate with the systemic importance of these platforms.</p>
+            </div>
+        </div>
+        <div class="challenge">
+            <div class="challenge-icon">G</div>
+            <div>
+                <h4>Governance &amp; Institutional Capacity</h4>
+                <p>Many nations pursuing DPI lack the institutional capacity to build, regulate, and iterate on complex digital systems. Without investment in human capital, regulatory frameworks, and independent oversight, DPI risks becoming poorly maintained, politically captured, or simply abandoned.</p>
+            </div>
+        </div>
+        <div class="challenge">
+            <div class="challenge-icon">I</div>
+            <div>
+                <h4>Interoperability Across Borders</h4>
+                <p>As more countries build national DPI, the absence of cross-border interoperability standards could fragment the global digital economy. International coordination&mdash;on identity mutual recognition, payment corridors, and data portability&mdash;remains nascent and politically complex.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Outlook -->
+<section class="outlook" id="outlook">
+    <div class="outlook-inner">
+        <div class="fade-in">
+            <div class="section-kicker" style="color: var(--red);">Outlook</div>
+            <h2>The Next Decade of DPI</h2>
+            <p>The trajectory is clear: DPI is becoming a standard component of national economic strategy, much as telecommunications and financial regulation were in the 20th century. The question is no longer whether to build, but how to build responsibly.</p>
+            <p>Key developments on the horizon include AI-enabled public services layered on DPI rails, cross-border payment interoperability corridors, and the emergence of "DPI-as-a-service" models that allow lower-income nations to deploy tested, open-source infrastructure at a fraction of historical costs.</p>
+        </div>
+        <div class="outlook-stats fade-in">
+            <div class="outlook-stat">
+                <div class="outlook-stat-num">$400B+</div>
+                <div class="outlook-stat-label">Projected annual economic value unlocked by DPI globally by 2030</div>
+            </div>
+            <div class="outlook-stat">
+                <div class="outlook-stat-num">50+</div>
+                <div class="outlook-stat-label">Countries targeted for DPI implementation support by 2028 (UN/World Bank)</div>
+            </div>
+            <div class="outlook-stat">
+                <div class="outlook-stat-num">3.5B</div>
+                <div class="outlook-stat-label">People expected to use DPI-based digital payments by 2030</div>
+            </div>
+            <div class="outlook-stat">
+                <div class="outlook-stat-num">6</div>
+                <div class="outlook-stat-label">Cross-border DPI interoperability pilots underway (2025&ndash;26)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-inner">
+        <span class="footer-text">&copy; 2026 Digital Public Infrastructure Briefing. For informational purposes only.</span>
+        <ul class="footer-links">
+            <li><a href="https://www.worldbank.org/en/topic/digitaldevelopment" target="_blank" rel="noopener">World Bank</a></li>
+            <li><a href="https://www.undp.org/digital" target="_blank" rel="noopener">UNDP Digital</a></li>
+            <li><a href="https://dpimap.co/" target="_blank" rel="noopener">DPI Map</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+        links.classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    links.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Bar chart animation
+    const chartObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width + '%';
+                });
+                chartObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    const chart = document.getElementById('barChart');
+    if (chart) chartObserver.observe(chart);
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offset = 80;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
